@@ -27,7 +27,7 @@ cd seraphybr-blog
 **Notes:**
 
 - This project uses [Trunk](Trunk) to compile and serve the application during development. The `Trunk.toml` file configures the development options, so parameters are not needed in the `trunk serve` command.
-- This blog uses Tailwind CSS v4 for styling and the Tailwind Typography plugin to enhance typography. Install the Node dependencies with `npm install`; Trunk generates the CSS before each build.
+- This blog uses Tailwind CSS v4 for styling and the Tailwind Typography plugin to enhance typography. Install the Node dependencies with `npm install`; Tailwind is declared as a Trunk `tailwind-css` asset.
 - This blog uses a Rust crate to convert markdown files into HTML.
 
 **Development:**

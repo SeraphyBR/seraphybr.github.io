@@ -3,7 +3,7 @@
 @source "../index.html";
 @source "../src";
 
-@config "../tailwind.config.js";
+@plugin "@tailwindcss/typography";
 
 @custom-variant dark (&:where(.tw-dark, .tw-dark *));
 
@@ -93,4 +93,16 @@
 
 @utility bg-opacity-80 {
   --button-background-opacity: 20%;
+}
+
+/* Override typography plugin: disable default pre/code styling so highlight.js/prismjs handles it */
+.tw\:prose pre,
+.tw\:prose :not(pre) > code,
+.tw\:prose pre code {
+  background-color: unset;
+  border-radius: unset;
+  color: unset;
+  font-size: unset;
+  font-weight: unset;
+  padding: unset;
 }
