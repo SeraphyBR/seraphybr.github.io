@@ -3,10 +3,12 @@ target = "index.html"
 dist = "dist"
 
 [watch]
-ignore = ["./src/markdown_posts.rs", "./esbuild"]
+ignore = ["./src/markdown_posts.rs", "./esbuild", "./public/tailwind.generated.css"]
 
 [serve]
 port = 3000
 
-[tools]
-tailwindcss = "3.4.14"
+[[hooks]]
+stage = "pre_build"
+command = "npm"
+command_arguments = ["run", "build:css"]

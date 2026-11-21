@@ -13,7 +13,7 @@ pub fn BasePage(
 ) -> impl IntoView {
   view! {
       <Title text=title />
-      <div class="tw-flex tw-justify-center tw-items-center tw-mt-auto tw-mb-auto tw-pt-7 tw-pb-7">
+      <div class="tw:flex tw:justify-center tw:items-center tw:mt-auto tw:mb-auto tw:pt-7 tw:pb-7">
           <Card class>
               {children()}
           </Card>

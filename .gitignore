@@ -1,5 +1,6 @@
 /target
 /dist
 /node_modules
+/public/tailwind.generated.css
 /esbuild
 src/**/*.min.js

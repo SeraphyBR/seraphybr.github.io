@@ -13,8 +13,8 @@ pub fn ErrorBoundaryPage(children: Children) -> impl IntoView {
 fn error(errors: ArcRwSignal<Errors>) -> impl IntoView {
   view! {
       <BasePage title="Error">
-          <div class="tw-flex tw-flex-col tw-gap-4">
-              <div class="tw-flex tw-flex-col tw-gap-1 tw-justify-center tw-items-center tw-text-red-900 tw-text-3xl tw-font-bold">
+          <div class="tw:flex tw:flex-col tw:gap-4">
+              <div class="tw:flex tw:flex-col tw:gap-1 tw:justify-center tw:items-center tw:text-red-900 tw:text-3xl tw:font-bold">
                   <i class="fa-solid fa-exclamation-circle"></i>
                   <h1>
                       "Ops! Algo deu errado!"
@@ -25,7 +25,7 @@ fn error(errors: ArcRwSignal<Errors>) -> impl IntoView {
                   {"Um erro inesperado aconteceu. Por favor, tente novamente recarregando a página, e reporte o erro."}
               </p>
 
-              <p class="tw-text-lg tw-font-medium">"Erros:"</p>
+              <p class="tw:text-lg tw:font-medium">"Erros:"</p>
 
               <ul>
                   {move || {
