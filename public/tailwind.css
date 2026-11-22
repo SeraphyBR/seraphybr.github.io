@@ -46,37 +46,37 @@
 }
 
 @utility text-clickable-colors {
-  color: var(--color-gray-700);
+  @apply tw:text-gray-700;
   transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
   transition-duration: 200ms;
 
   &:hover {
-    color: var(--color-accent);
+    @apply tw:text-accent;
   }
 
   @variant dark {
     color: white;
 
     &:hover {
-      color: var(--color-accent-light);
+      @apply tw:text-accent-light;
     }
   }
 }
 
 @utility border-clickable-colors {
-  border-color: var(--color-gray-200);
+  @apply tw:border-gray-200;
   transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
   transition-duration: 200ms;
 
   &:hover {
-    border-color: var(--color-accent);
+    @apply tw:border-accent;
   }
 
   @variant dark {
-    border-color: var(--color-gray-400);
+    @apply tw:border-gray-400;
 
     &:hover {
-      border-color: var(--color-accent-light);
+      @apply tw:border-accent-light;
     }
   }
 }
@@ -87,7 +87,7 @@
   background-color: color-mix(in srgb, var(--button-background-color), transparent var(--button-background-opacity, 0%));
 
   @variant dark {
-    --button-background-color: var(--color-graphite);
+    --button-background-color: var(--tw-color-graphite);
   }
 }
 
