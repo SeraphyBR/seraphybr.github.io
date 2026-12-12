@@ -16,7 +16,7 @@ pub fn DarkModeToggleBtn() -> impl IntoView {
 
   let icon = move || {
     if mode() == ColorMode::Dark {
-      "fa-solid fa-moon tw-w-[14px]"
+      "fa-solid fa-moon tw:w-[14px]"
     } else {
       "fa-solid fa-sun"
     }
@@ -24,8 +24,8 @@ pub fn DarkModeToggleBtn() -> impl IntoView {
 
   view! {
       <Html attr:class=move || if mode() == ColorMode::Dark {"tw-dark"} else {""} />
-      <div class="tw-fixed tw-top-6 tw-right-6">
-          <button on:click=toggle class="tw-btn-primary tw-bg-opacity-80 tw-backdrop-blur-md">
+      <div class="tw:fixed tw:top-6 tw:right-6">
+          <button on:click=toggle class="tw:btn-primary tw:bg-opacity-80 tw:backdrop-blur-md">
               <i class=icon />
           </button>
       </div>

@@ -17,12 +17,12 @@ pub fn ProjectsListPage() -> impl IntoView {
 
   view! {
     <BasePage title="Projetos">
-      <div class="tw-vflex tw-justify-center tw-items-center tw-gap-5 tw-text-neutral-800 dark:tw-text-white tw-p-8">
-        <div class="tw-vflex tw-items-center tw-gap-6 tw-pb-12">
-          <h1 class="tw-text-3xl tw-font-bold tw-text-center">Projetos</h1>
-          <A href="/" attr:class="tw-btn-primary"><i class="fa fa-home"></i></A>
+      <div class="tw:vflex tw:justify-center tw:items-center tw:gap-5 tw:text-neutral-800 tw:dark:text-white tw:p-8">
+        <div class="tw:vflex tw:items-center tw:gap-6 tw:pb-12">
+          <h1 class="tw:text-3xl tw:font-bold tw:text-center">Projetos</h1>
+          <A href="/" attr:class="tw:btn-primary"><i class="fa fa-home"></i></A>
         </div>
-        <div class="tw-grid tw-grid-cols-1 md:tw-grid-cols-2 lg:tw-grid-cols-3 tw-gap-4">
+        <div class="tw:grid tw:grid-cols-1 tw:md:grid-cols-2 tw:lg:grid-cols-3 tw:gap-4">
         {
           posts.into_iter()
             .filter(|p| p.metadata.project)
@@ -38,17 +38,17 @@ pub fn ProjectsListPage() -> impl IntoView {
 #[component]
 fn ProjectItem(path: String, metadata: PostMetadata) -> impl IntoView {
   view! {
-      <div class="tw-max-w-sm tw-rounded-xl tw-overflow-hidden tw-shadow-lg dark:tw-shadow-none dark:tw-border-2 dark:tw-bg-graphite tw-border-clickable-colors">
+      <div class="tw:max-w-sm tw:rounded-xl tw:overflow-hidden tw:shadow-lg tw:dark:shadow-none tw:dark:border-2 tw:dark:bg-graphite tw:border-clickable-colors">
           <img
-              class="tw-w-full tw-h-36"
+              class="tw:w-full tw:h-36 tw:object-cover"
               src=metadata.front_image
               alt=""
               style:background-color=metadata.front_color.unwrap_or_default()
           />
-          <A href=path attr:class="tw-text-clickable-colors">
-              <div class="tw-px-6 tw-py-4">
-                  <div class="tw-font-bold tw-text-xl tw-mb-2">{metadata.title}</div>
-                  <p class="tw-text-base">
+          <A href=path attr:class="tw:text-clickable-colors">
+              <div class="tw:px-6 tw:py-4">
+                  <div class="tw:font-bold tw:text-xl tw:mb-2">{metadata.title}</div>
+                  <p class="tw:text-base">
                       {metadata.brief}
                   </p>
               </div>

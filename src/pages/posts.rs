@@ -14,12 +14,12 @@ pub fn PostListPage() -> impl IntoView {
 
   view! {
       <BasePage title="Todos os Posts">
-          <div class="tw-vflex tw-justify-center tw-items-center tw-gap-5 tw-text-neutral-800 dark:tw-text-white tw-p-8">
-              <div class="tw-vflex tw-items-center tw-gap-6 tw-pb-12">
-                  <h1 class="tw-text-3xl tw-font-bold tw-text-center">Todas as postagens</h1>
-                  <A href="/" attr:class="tw-btn-primary"><i class="fa fa-home"></i></A>
+          <div class="tw:vflex tw:justify-center tw:items-center tw:gap-5 tw:text-neutral-800 tw:dark:text-white tw:p-8">
+              <div class="tw:vflex tw:items-center tw:gap-6 tw:pb-12">
+                  <h1 class="tw:text-3xl tw:font-bold tw:text-center">Todas as postagens</h1>
+                  <A href="/" attr:class="tw:btn-primary"><i class="fa fa-home"></i></A>
               </div>
-              <ul class="tw-vflex tw-gap-8">
+              <ul class="tw:vflex tw:gap-8">
                   {
                       posts.into_iter()
                           .filter(|p| !p.metadata.project)
@@ -35,10 +35,10 @@ pub fn PostListPage() -> impl IntoView {
 #[component]
 fn PostItem(path: String, metadata: PostMetadata) -> impl IntoView {
   view! {
-      <li class="tw-vflex tw-gap-4">
-          <A href=path.clone() attr:class="tw-font-bold tw-text-xl tw-text-clickable-colors">{metadata.title}</A>
-          <p class="tw-font-light tw-text-base">{metadata.brief}</p>
-          <A href=path attr:class="tw-btn-primary">Ler Mais</A>
+      <li class="tw:vflex tw:gap-4">
+          <A href=path.clone() attr:class="tw:font-bold tw:text-xl tw:text-clickable-colors">{metadata.title}</A>
+          <p class="tw:font-light tw:text-base">{metadata.brief}</p>
+          <A href=path attr:class="tw:btn-primary">Ler Mais</A>
       </li>
   }
 }
