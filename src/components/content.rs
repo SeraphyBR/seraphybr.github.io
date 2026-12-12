@@ -23,7 +23,7 @@ pub fn BaseContent(
 
   view! {
       <div class="tw:vflex tw:justify-center tw:items-stretch tw:gap-5 tw:text-neutral-800 tw:p-8">
-          <div class="tw:vflex tw:items-center tw:gap-6 tw:p-40 -tw:mt-16 -tw:ml-16 -tw:mr-16 tw:rounded-t-xl tw:bg-blend-multiply tw:bg-center tw:bg-cover"
+          <div class="tw:vflex tw:items-center tw:gap-6 tw:p-40 tw:-mt-16 tw:-ml-16 tw:-mr-16 tw:rounded-t-xl tw:bg-blend-multiply tw:bg-center tw:bg-cover"
               style:background-color=bg_color.unwrap_or_default()
               style:background-image=bg_img.unwrap_or_default()
           >
@@ -38,12 +38,12 @@ pub fn BaseContent(
           {
             if let Some(inner) = inner_html {
               view! {
-                <article class="tw:prose tw:dark:prose-invert tw:max-w-none tw:hover:prose-a:text-accent tw:dark:hover:prose-a:text-accent-light" inner_html=inner>
+                <article class="tw:prose tw:dark:prose-invert tw:max-w-none tw:prose-a:hover:text-accent tw:dark:prose-a:hover:text-accent-light" inner_html=inner>
                 </article>
               }.into_any()
             } else {
               view! {
-                <article class="tw:prose tw:dark:prose-invert tw:max-w-none tw:hover:prose-a:text-accent tw:dark:hover:prose-a:text-accent-light">
+                <article class="tw:prose tw:dark:prose-invert tw:max-w-none tw:prose-a:hover:text-accent tw:dark:prose-a:hover:text-accent-light">
                     {children.map(|c| c())}
                 </article>
               }.into_any()

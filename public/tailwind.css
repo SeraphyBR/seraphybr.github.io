@@ -35,6 +35,13 @@
   }
 }
 
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
 @utility vflex {
   display: flex;
   flex-direction: column;
@@ -46,9 +53,7 @@
 }
 
 @utility text-clickable-colors {
-  @apply tw:text-gray-700;
-  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
-  transition-duration: 200ms;
+  @apply tw:text-gray-700 tw:transition-colors tw:duration-200;
 
   &:hover {
     @apply tw:text-accent;
@@ -64,9 +69,7 @@
 }
 
 @utility border-clickable-colors {
-  @apply tw:border-gray-200;
-  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
-  transition-duration: 200ms;
+  @apply tw:border-gray-200 tw:transition tw:duration-200;
 
   &:hover {
     @apply tw:border-accent;
@@ -95,14 +98,44 @@
   --button-background-opacity: 20%;
 }
 
-/* Override typography plugin: disable default pre/code styling so highlight.js/prismjs handles it */
-.tw\:prose pre,
-.tw\:prose :not(pre) > code,
-.tw\:prose pre code {
-  background-color: unset;
-  border-radius: unset;
-  color: unset;
-  font-size: unset;
-  font-weight: unset;
-  padding: unset;
+/* Override typography plugin inside @layer utilities so unlayered highlight.css wins */
+@layer utilities {
+  .tw\:prose :where(pre):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+    color: unset;
+    background-color: unset;
+    overflow-x: unset;
+    font-weight: unset;
+    font-size: unset;
+    line-height: unset;
+    margin-top: unset;
+    margin-bottom: unset;
+    border-radius: unset;
+    padding-top: unset;
+    padding-inline-end: unset;
+    padding-bottom: unset;
+    padding-inline-start: unset;
+  }
+
+  .tw\:prose :where(code):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+    color: unset;
+    font-weight: unset;
+    font-size: unset;
+  }
+
+  .tw\:prose :where(code):not(:where([class~="not-prose"], [class~="not-prose"] *))::before,
+  .tw\:prose :where(code):not(:where([class~="not-prose"], [class~="not-prose"] *))::after {
+    content: none;
+  }
+
+  .tw\:prose :where(pre code):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+    background-color: unset;
+    border-width: unset;
+    border-radius: unset;
+    padding: unset;
+    font-weight: unset;
+    color: unset;
+    font-size: unset;
+    font-family: unset;
+    line-height: unset;
+  }
 }
