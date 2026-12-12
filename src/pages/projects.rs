@@ -40,7 +40,7 @@ fn ProjectItem(path: String, metadata: PostMetadata) -> impl IntoView {
   view! {
       <div class="tw:max-w-sm tw:rounded-xl tw:overflow-hidden tw:shadow-lg tw:dark:shadow-none tw:dark:border-2 tw:dark:bg-graphite tw:border-clickable-colors">
           <img
-              class="tw:w-full tw:h-36"
+              class="tw:w-full tw:h-36 tw:object-cover"
               src=metadata.front_image
               alt=""
               style:background-color=metadata.front_color.unwrap_or_default()
