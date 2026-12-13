@@ -1,6 +1,6 @@
 use leptos::{html, prelude::*};
 use leptos_router::components::A;
-use leptos_use::on_click_outside;
+use leptos_use_on_click_outside::on_click_outside;
 
 #[component]
 pub fn NavMenu() -> impl IntoView {

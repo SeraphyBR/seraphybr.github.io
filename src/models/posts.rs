@@ -1,10 +1,21 @@
-use chrono::{DateTime, Utc};
-use serde::Deserialize;
+use jiff::{Timestamp, fmt::strtime::BrokenDownTime};
+use serde::{Deserialize, Deserializer};
+
+fn deserialize_post_date<'de, D>(deserializer: D) -> Result<Timestamp, D::Error>
+where
+  D: Deserializer<'de>,
+{
+  let s = String::deserialize(deserializer)?;
+  s.parse::<Timestamp>()
+    .or_else(|_| BrokenDownTime::parse("%Y-%m-%d %H:%M:%S %z", &s).and_then(|tm| tm.to_timestamp()))
+    .map_err(serde::de::Error::custom)
+}
 
 #[derive(Deserialize, Debug, Clone)]
 pub struct PostMetadata {
   pub title: String,
-  pub date: DateTime<Utc>,
+  #[serde(deserialize_with = "deserialize_post_date")]
+  pub date: Timestamp,
 
   pub front_image: Option<String>,
   pub front_color: Option<String>,

@@ -1,6 +1,6 @@
 use leptos::prelude::*;
 use leptos::web_sys::{ScrollBehavior, ScrollToOptions};
-use leptos_use::use_window_scroll;
+use leptos_use_window_scroll::use_window_scroll;
 
 #[component]
 pub fn BackToTopBtn() -> impl IntoView {

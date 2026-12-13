@@ -1,4 +1,4 @@
-use chrono::{Datelike, NaiveDate, Utc};
+use jiff::{Timestamp, civil::date, tz::Offset};
 use leptos::prelude::*;
 
 use crate::{components::content::BaseContent, pages::base::BasePage};
@@ -21,8 +21,8 @@ pub fn AboutPage() -> impl IntoView {
 
 #[component]
 fn AboutContent() -> impl IntoView {
-  let now = Utc::now().date_naive();
-  let birthday = NaiveDate::from_ymd_opt(1999, 9, 16).unwrap();
+  let now = Offset::UTC.to_datetime(Timestamp::now()).date();
+  let birthday = date(1999, 9, 16);
   let mut age = now.year() - birthday.year();
   if (now.month(), now.day()) < (birthday.month(), birthday.day()) {
     age -= 1;

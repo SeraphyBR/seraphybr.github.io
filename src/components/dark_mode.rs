@@ -1,6 +1,6 @@
 use leptos::prelude::*;
 use leptos_meta::Html;
-use leptos_use::{ColorMode, UseColorModeReturn, use_color_mode};
+use leptos_use_color_mode::{ColorMode, UseColorModeReturn, use_color_mode};
 
 #[component]
 pub fn DarkModeToggleBtn() -> impl IntoView {

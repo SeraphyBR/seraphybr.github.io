@@ -1,4 +1,4 @@
-use chrono::{DateTime, Utc};
+use jiff::Timestamp;
 use leptos::prelude::*;
 
 use leptos_router::components::A;
@@ -14,7 +14,7 @@ pub fn BaseContent(
   #[prop(into)] title: String,
   #[prop(optional_no_strip)] bg_img: Option<String>,
   #[prop(optional_no_strip)] bg_color: Option<String>,
-  #[prop(optional, into)] created_date: Option<DateTime<Utc>>,
+  #[prop(optional, into)] created_date: Option<Timestamp>,
   #[prop(into)] back_href: String,
   #[prop(optional, into)] inner_html: Option<String>,
   #[prop(optional)] children: Option<Children>,
@@ -29,7 +29,7 @@ pub fn BaseContent(
           >
               <h1 class="tw:text-3xl tw:font-bold tw:text-center tw:text-white">{title}</h1>
               <Show when=move || created_date.is_some()>
-                  <h4 class="tw:text-xl tw:font-bold tw:text-white">Criado em {created_date.map(|d| d.format("%d-%m-%Y").to_string())}</h4>
+                  <h4 class="tw:text-xl tw:font-bold tw:text-white">Criado em {created_date.map(|d| d.strftime("%d-%m-%Y").to_string())}</h4>
               </Show>
               <A href=back_href attr:class="tw:btn-primary">
                   <i class="fa fa-chevron-left"></i>
